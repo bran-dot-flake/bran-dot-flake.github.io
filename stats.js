@@ -10,24 +10,24 @@ window.PORTFOLIO_STATS = {
       "level": 67,
       "source": "public-profile",
       "title": "Master",
-      "updatedAt": "2026-12-05T18:49:33+00:00",
+      "updatedAt": "2026-12-06T18:46:23+00:00",
       "xp": 1023,
       "xpTotal": 2223
     },
-    "updatedAt": "2026-12-05T18:49:33+00:00"
+    "updatedAt": "2026-12-06T18:46:23+00:00"
   },
   "kc7": {
     "metrics": [
       4,
       3
     ],
-    "updatedAt": "2026-12-05T18:49:33+00:00"
+    "updatedAt": "2026-12-06T18:46:23+00:00"
   },
   "letsdefend": {
     "metrics": [
       24,
       2
     ],
-    "updatedAt": "2026-12-05T18:49:33+00:00"
+    "updatedAt": "2026-12-06T18:46:23+00:00"
   }
 };
