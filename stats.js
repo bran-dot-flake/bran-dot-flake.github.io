@@ -7,14 +7,14 @@ window.PORTFOLIO_STATS = {
     "profile": {
       "grade": 2,
       "image": "https://htb-experience-prod-public-storage.s3.amazonaws.com/assets/ranks/svg/rank_master.svg",
-      "level": 68,
+      "level": 69,
       "source": "public-profile",
       "title": "Master",
-      "updatedAt": "2026-12-08T21:58:16+00:00",
-      "xp": 1340,
-      "xpTotal": 2290
+      "updatedAt": "2026-12-10T00:57:56+00:00",
+      "xp": 10,
+      "xpTotal": 2361
     },
-    "updatedAt": "2026-12-08T21:58:16+00:00"
+    "updatedAt": "2026-12-10T00:57:56+00:00"
   },
   "kc7": {
     "metrics": [
@@ -28,6 +28,6 @@ window.PORTFOLIO_STATS = {
       24,
       2
     ],
-    "updatedAt": "2026-12-08T21:58:16+00:00"
+    "updatedAt": "2026-12-10T00:57:56+00:00"
   }
 };
