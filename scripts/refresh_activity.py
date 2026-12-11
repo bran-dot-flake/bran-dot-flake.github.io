@@ -84,8 +84,8 @@ def auto_note(repo):
     return {'id': 'note-' + repo['name'].lower().replace('_', '-'), 'title': title,
             'activityTitle': title, 'group': group, 'topics': tools,
             'category': 'HACK THE BOX / ' + ('SHERLOCK' if 'hackthebox-sherlocks' in topics else 'WRITEUP'),
-            'image': {'Network analysis': 'assets/packets.svg', 'Offensive security': 'assets/connected.svg',
-                      'Threat hunting': 'assets/threat-hunt.svg'}.get(group, 'assets/remote-access.svg'),
+            'image': {'Network analysis': 'assets/packets.svg?v=20261211c', 'Offensive security': 'assets/connected.svg?v=20261211c',
+                      'Threat hunting': 'assets/threat-hunt.svg?v=20261211c'}.get(group, 'assets/remote-access.svg?v=20261211c'),
             'tags': tools[:2] + ['Hack The Box']}
 
 
@@ -148,7 +148,7 @@ def render_fallbacks(activity, notes):
     path = ROOT / 'blogs.html'
     source = path.read_text()
     start = source.index('<div class="work-grid" data-field-notes>')
-    end = source.index('<p class="collection-note">', start)
+    end = source.index('<!-- field-notes:end -->', start)
     path.write_text(source[:start] + '<div class="work-grid" data-field-notes>' + ''.join(cards) + '</div>' + source[end:])
     rows = []
     from zoneinfo import ZoneInfo

@@ -1,9 +1,5 @@
 (() => {
   'use strict';
-  const root = document.documentElement;
-  root.dataset.theme = 'light';
-  document.querySelector('meta[name="theme-color"]').content = '#f7f7fc';
-
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   function closeMenu() {
@@ -52,7 +48,10 @@
     if (url) {
       const link = card.querySelector('[data-profile-link]');
       link.href = url;
-      link.textContent = 'View profile';
+      link.textContent = link.hasAttribute('data-compact-link') ? '↗' : 'View profile';
+      if (link.hasAttribute('data-compact-link')) {
+        link.setAttribute('aria-label', `View ${card.querySelector('[data-platform-name]')?.textContent || platform} profile`);
+      }
     }
     if (populated) {
       const status = card.querySelector('[data-stats-status]');
@@ -73,6 +72,18 @@
       card.querySelector('[data-percent]').textContent = `${percent}%`;
     }
   });
+  const practiceUpdated = document.querySelector('[data-practice-updated]');
+  if (practiceUpdated) {
+    const checked = Object.values(window.PORTFOLIO_STATS || {}).flatMap(value => {
+      const stamp = Date.parse(value?.updatedAt);
+      return Array.isArray(value?.metrics) && value.metrics.every(Number.isSafeInteger) && Number.isFinite(stamp) ? [stamp] : [];
+    });
+    if (checked.length) {
+      const date = new Date(Math.min(...checked));
+      practiceUpdated.textContent = `Updated ${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}`;
+    }
+  }
+
   if (typeof content.portrait?.src === 'string' && content.portrait.src.trim()) {
     document.querySelectorAll('[data-portrait]').forEach(img => {
       const fallbackSrc = 'assets/portrait-placeholder.svg';
@@ -84,7 +95,6 @@
       img.alt = content.portrait.alt || 'Brandon Chaney';
     });
   }
-  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -194,7 +204,11 @@
       link.href = publicUrl(item.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
       const action = item.action.charAt(0).toUpperCase() + item.action.slice(1);
       const kind = item.source === 'htb' ? (item.detail?.includes('Sherlock') ? ' Sherlock' : ' machine') : '';
-      link.textContent = `${action} ${item.title}${kind}`;
+      const actionLabel = document.createElement('span');
+      actionLabel.className = 'activity-action'; actionLabel.textContent = `${action} `;
+      const itemLabel = document.createElement('span');
+      itemLabel.className = 'activity-item-title'; itemLabel.textContent = `${item.title}${kind}`;
+      link.append(actionLabel, itemLabel);
       link.title = `${link.textContent} · ${item.detail || (item.source === 'htb' ? 'Hack The Box' : 'GitHub')}`;
       const time = document.createElement('time'); time.dateTime = item.date;
       time.title = new Date(item.date).toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' ET';
@@ -238,8 +252,7 @@
     // A transformed card becomes a containing block for fixed descendants.
     // Keep the viewport-positioned tooltip outside the card's hover transform.
     document.body.append(tooltip);
-    const status = visual.querySelector('[data-skills-status]');
-    const ROTATION_DELAY = 6300;
+    const ROTATION_DELAY = 5800;
     let index = 0, yaw = -35, timer = null, leaderFrame = null;
     let visible = true, paused = motion.matches;
     const title = visual.querySelector('[data-skill-title]');
@@ -288,7 +301,6 @@
       pause.setAttribute('aria-label', paused ? 'Start cube rotation' : 'Pause cube rotation');
       pause.title = paused ? 'Start cube rotation' : 'Pause cube rotation';
       pause.classList.toggle('is-paused', paused);
-      status.textContent = paused ? 'Rotation paused' : 'Auto rotation';
       if (paused || document.hidden || !visible) return;
       timer = setTimeout(() => { show((index + 1) % areas.length); sync(); }, ROTATION_DELAY);
     }

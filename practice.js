@@ -54,6 +54,4 @@
 
     }
   }
-  const web = document.querySelector('[data-platform="portswigger"]');
-  if (web) web.classList.toggle('metrics-unavailable', metric(web, 0) === null && metric(web, 1) === null);
 })();

@@ -27,7 +27,7 @@
         packets: 'INVESTIGATION FILES', azure: 'SENTINEL / GEOIP WORKBOOK',
         malware: 'RECOVERED CODE / DETECTION COVERAGE',
         dac: 'SIGMA → SPLUNK / DETECTION LIFECYCLE',
-        ember: 'THREAT FEEDS → SOURCE-LINKED DAILY BRIEF' };
+        parallax: 'DAILY EVIDENCE → REVIEWED WEEKLY BRIEF' };
       artifact.append(element('span', 'evidence-artifact-label', labels[type] || 'PROJECT OVERVIEW'));
       if (type === 'pipeline') {
         const flow = element('div', 'evidence-flow');
@@ -55,9 +55,9 @@
           stage.append(element('small', '', detail)); flow.append(stage);
         });
         artifact.append(flow);
-      } else if (type === 'ember') {
+      } else if (type === 'parallax') {
         const flow = element('div', 'evidence-flow');
-        [['Collect', 'public sources'], ['Ground', 'cited + checked'], ['Publish', 'daily edition']].forEach(([name, detail], i) => {
+        [['Collect', 'public sources'], ['Review', 'cited + checked'], ['Publish', 'weekly edition']].forEach(([name, detail], i) => {
           if (i) flow.append(element('b', '', '→'));
           const stage = element('span', '', name);
           stage.append(element('small', '', detail)); flow.append(stage);
@@ -73,7 +73,7 @@
         artifact.append(files);
       } else {
         const image = element('img', 'evidence-map');
-        image.src = type === 'azure' ? 'assets/evidence-azure-map.png' : card.querySelector('.card-image img')?.getAttribute('src') || 'assets/pipeline.svg';
+        image.src = type === 'azure' ? 'assets/evidence-azure-map.png' : card.querySelector('.card-image img')?.getAttribute('src') || 'assets/pipeline.svg?v=20261211c';
         image.alt = ''; image.width = 560; image.height = 72;
         artifact.append(image);
       }
@@ -131,7 +131,6 @@
       catch (_) { select(''); }
     };
     evidenceBoard.querySelector('[data-evidence-grid]').replaceChildren(...links);
-    evidenceBoard.querySelector('[data-evidence-count]').textContent = `${cards.length} project${cards.length === 1 ? '' : 's'}`;
     window.addEventListener('hashchange', selectHash);
     window.addEventListener('popstate', selectHash);
     selectHash();

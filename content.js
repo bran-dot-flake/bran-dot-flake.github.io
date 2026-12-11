@@ -21,10 +21,5 @@ window.PORTFOLIO_CONTENT = {
       metrics: [3, 3], // Games minus counted courses, earned course badges
       progress: null,
     },
-    portswigger: {
-      profileUrl: null,
-      metrics: [null, null], // Labs completed, topics completed
-      progress: null,
-    },
   },
 };
