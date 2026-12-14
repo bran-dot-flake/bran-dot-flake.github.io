@@ -1,5 +1,5 @@
 window.PORTFOLIO_NOTES = {
-  "updatedAt": "2026-12-13T02:05:03+00:00",
+  "updatedAt": "2026-12-14T02:00:21+00:00",
   "notes": [
     {
       "id": "bedside-note",
