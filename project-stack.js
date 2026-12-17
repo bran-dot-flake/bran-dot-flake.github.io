@@ -1,51 +1,65 @@
-/* The stack breathes in place; its caption counts the published project cards. */
+/* Quick, eased moves between two long rests; hover opens the project layers. */
 (() => {
   'use strict';
   const visual = document.querySelector('[data-project-stack]');
   if (!visual) return;
   const layers = [...visual.querySelectorAll('[data-stack-layer]')];
   const pause = visual.querySelector('[data-stack-pause]');
+  const scene = visual.querySelector('.stack-scene');
+  const selectors = [...visual.querySelectorAll('[data-stack-select]')];
   const tooltip = visual.querySelector('.stack-tooltip');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   document.body.append(tooltip);
   let paused = reduced.matches, visible = false, held = false, pointer = null;
-  let elapsed = 0, previous = null, frame = null, gap = reduced.matches ? 100 : 22, lastPaint = 0, counted = false;
-  let frozenGap = gap;
-  const ease = t => t * t * (3 - 2 * t);
+  const CLOSED = 22, OPEN = 100, CYCLE = 8000, OPEN_REST = 3200;
+  let elapsed = reduced.matches ? OPEN_REST : 0, previous = null, frame = null;
+  let gap = reduced.matches ? OPEN : CLOSED, move = null, counted = false, activeLayer = null;
+  const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
   function openness(t) {
-    if (t < .1 || t > .9) return 0;
-    if (t < .38) return ease((t - .1) / .28);
-    if (t < .62) return 1;
-    return 1 - ease((t - .62) / .28);
+    if (t < .3 || t >= .9) return 0;
+    if (t < .4) return ease((t - .3) / .1);
+    if (t < .8) return 1;
+    return 1 - ease((t - .8) / .1);
+  }
+  function moveTo(target) {
+    move = reduced.matches || Math.abs(target - gap) < .03 ? null : { from: gap, to: target, time: 0 };
+    if (!move) gap = target;
+  }
+  function focusedLayer() {
+    const focused = document.activeElement;
+    return focused?.matches('[data-stack-layer]:focus-visible') && visual.contains(focused) ? focused : null;
   }
   function draw() {
-    const phase = elapsed % 8000 / 8000;
     layers.forEach(layer => {
       const i = Number(layer.dataset.stackLayer);
       layer.setAttribute('transform', `translate(0 ${(232 + (i - 1.5) * gap - 82).toFixed(2)})`);
-      const wave = (phase - (.2 + (3 - i) * .095)) / .19;
+      const wave = (elapsed % CYCLE - (3300 + (3 - i) * 530)) / 850;
       const glow = wave > 0 && wave < 1 ? Math.sin(wave * Math.PI) : 0;
       layer.style.setProperty('--stack-glow', glow.toFixed(3));
     });
+    const stage = gap >= (OPEN + CLOSED) / 2 ? 1 : 0;
+    visual.dataset.stackState = stage ? 'open' : 'closed';
+    selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
   }
   function tick(now) {
     frame = null;
     const dt = previous === null ? 0 : Math.min(64, now - previous);
     previous = now;
-    if (!paused && !held) elapsed += dt;
-    const target = held ? 100 : paused ? frozenGap : 22 + openness(elapsed % 8000 / 8000) * 78;
-    gap += (target - gap) * (1 - Math.exp(-dt / 130));
-    if (Math.abs(target - gap) < .03) gap = target;
-    if (now - lastPaint > 1000 / 30) {
-      draw(); lastPaint = now;
-      if (pointer && held) {
-        const hit = document.elementFromPoint(pointer.x, pointer.y);
-        const focused = document.activeElement?.closest('[data-stack-layer]');
-        const layer = hit?.closest('[data-stack-layer]') || (focused && visual.contains(focused) ? focused : null);
-        highlight(layer && visual.contains(layer) ? layer : null);
-      }
+    if (move) {
+      move.time = Math.min(550, move.time + dt);
+      gap = move.from + (move.to - move.from) * ease(move.time / 550);
+      if (move.time === 550) move = null;
+    } else if (!paused && !held) {
+      elapsed += dt;
+      gap = CLOSED + openness(elapsed % CYCLE / CYCLE) * (OPEN - CLOSED);
     }
-    if (visible && !document.hidden && (!paused || Math.abs(target - gap) > .03)) frame = requestAnimationFrame(tick);
+    draw();
+    if (held) {
+      const hit = pointer && document.elementFromPoint(pointer.x, pointer.y);
+      const layer = hit?.closest('[data-stack-layer]') || focusedLayer();
+      highlight(layer && visual.contains(layer) ? layer : null);
+    }
+    if (visible && !document.hidden && ((!paused && !held) || move)) frame = requestAnimationFrame(tick);
     else previous = null;
   }
   function sync() {
@@ -57,11 +71,17 @@
     if (visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
   function highlight(layer) {
-    layers.forEach(item => item.classList.toggle('is-active', item === layer));
+    if (layer !== activeLayer) {
+      layers.forEach(item => item.classList.toggle('is-active', item === layer));
+      activeLayer = layer;
+      if (layer) {
+        tooltip.querySelector('strong').textContent = layer.dataset.layerTitle;
+        tooltip.querySelector('span').textContent = layer.dataset.layerDetail;
+        tooltip.style.setProperty('--layer-color', getComputedStyle(layer).getPropertyValue('--layer-color'));
+      }
+    }
     tooltip.hidden = !layer;
     if (!layer) return;
-    tooltip.querySelector('strong').textContent = layer.dataset.layerTitle;
-    tooltip.querySelector('span').textContent = layer.dataset.layerDetail;
     const rect = layer.getBoundingClientRect();
     const box = tooltip.getBoundingClientRect();
     const atPointer = pointer && layer.contains(document.elementFromPoint(pointer.x, pointer.y));
@@ -72,11 +92,15 @@
   }
   function hitTest() {
     const hit = pointer ? document.elementFromPoint(pointer.x, pointer.y) : null;
-    const focusedLayer = document.activeElement?.closest('[data-stack-layer]');
-    const focus = !!(focusedLayer && visual.contains(focusedLayer));
-    const nextHeld = !!(hit && visual.contains(hit)) || focus;
-    if (held !== nextHeld) { held = nextHeld; sync(); }
-    const layer = hit?.closest('[data-stack-layer]') || (focus ? focusedLayer : null);
+    const focused = focusedLayer();
+    const nextHeld = !!(hit && scene.contains(hit)) || !!focused;
+    if (held !== nextHeld) {
+      held = nextHeld;
+      if (held) moveTo(OPEN);
+      else elapsed = OPEN_REST;
+      sync();
+    }
+    const layer = hit?.closest('[data-stack-layer]') || focused;
     highlight(layer && visual.contains(layer) ? layer : null);
   }
   document.addEventListener('pointermove', event => {
@@ -90,13 +114,27 @@
   });
   visual.addEventListener('focusin', hitTest);
   visual.addEventListener('focusout', () => requestAnimationFrame(hitTest));
+  // Mouse inspection must not move keyboard focus to SVG layers or flash a focus ring.
+  scene.addEventListener('pointerdown', event => {
+    if (event.target.closest('[data-stack-layer]')) event.preventDefault();
+  });
   visual.addEventListener('keydown', event => { if (event.key === 'Escape') highlight(null); });
   pause.hidden = false;
+  visual.querySelector('.skills-selectors').hidden = false;
+  selectors.forEach((button, i) => button.addEventListener('click', () => {
+    elapsed = i ? OPEN_REST : 0;
+    moveTo(i ? OPEN : CLOSED);
+    sync();
+  }));
   pause.addEventListener('click', () => {
-    if (!paused) frozenGap = gap;
-    paused = !paused; sync();
+    paused = !paused;
+    move = null;
+    if (!paused && !held) moveTo(CLOSED + openness(elapsed % CYCLE / CYCLE) * (OPEN - CLOSED));
+    sync();
   });
-  reduced.addEventListener('change', () => { paused = reduced.matches; frozenGap = gap = 100; draw(); sync(); });
+  reduced.addEventListener('change', () => {
+    paused = reduced.matches; elapsed = OPEN_REST; gap = OPEN; move = null; draw(); sync();
+  });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = null; tooltip.hidden = true; });
   window.addEventListener('pageshow', sync);

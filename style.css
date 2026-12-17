@@ -449,3 +449,7 @@ html:not(.pixel-pointer-active) .graph-profile:hover,.graph-profile.is-hovered{c
 @media (max-width:850px) {
   .collection-graph,.capability-map{display:none}
 }
+
+/* Use the same pink-circle identity as the browser favicon. */
+.brand-mark,.mobile-brand{border:0;background:transparent;overflow:hidden}
+.brand-mark>img,.mobile-brand>img{display:block;width:100%;height:100%;object-fit:contain}
