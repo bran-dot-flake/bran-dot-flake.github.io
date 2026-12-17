@@ -40,7 +40,8 @@
       draw(); lastPaint = now;
       if (pointer && held) {
         const hit = document.elementFromPoint(pointer.x, pointer.y);
-        const layer = hit?.closest('[data-stack-layer]');
+        const focused = document.activeElement?.closest('[data-stack-layer]');
+        const layer = hit?.closest('[data-stack-layer]') || (focused && visual.contains(focused) ? focused : null);
         highlight(layer && visual.contains(layer) ? layer : null);
       }
     }
@@ -63,15 +64,16 @@
     tooltip.querySelector('span').textContent = layer.dataset.layerDetail;
     const rect = layer.getBoundingClientRect();
     const box = tooltip.getBoundingClientRect();
-    const x = pointer?.x ?? rect.left + rect.width / 2;
-    const y = pointer?.y ?? rect.top + rect.height / 2;
+    const atPointer = pointer && layer.contains(document.elementFromPoint(pointer.x, pointer.y));
+    const x = atPointer ? pointer.x : rect.left + rect.width / 2;
+    const y = atPointer ? pointer.y : rect.top + rect.height / 2;
     tooltip.style.left = `${Math.max(8, Math.min(x + 18, innerWidth - box.width - 8))}px`;
     tooltip.style.top = `${Math.max(8, Math.min(y + 18, innerHeight - box.height - 8))}px`;
   }
   function hitTest() {
     const hit = pointer ? document.elementFromPoint(pointer.x, pointer.y) : null;
     const focusedLayer = document.activeElement?.closest('[data-stack-layer]');
-    const focus = focusedLayer && visual.contains(focusedLayer);
+    const focus = !!(focusedLayer && visual.contains(focusedLayer));
     const nextHeld = !!(hit && visual.contains(hit)) || focus;
     if (held !== nextHeld) { held = nextHeld; sync(); }
     const layer = hit?.closest('[data-stack-layer]') || (focus ? focusedLayer : null);
