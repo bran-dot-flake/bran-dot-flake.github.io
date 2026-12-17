@@ -133,8 +133,26 @@
 .intro-card[data-card-href="practice.html"].is-hovered{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.welcome-page .cert-preview.is-hovered,.intro-card[data-card-href="practice.html"].is-hovered{transform:none}}
 
-/* A quiet project illustration, using the same surfaces as the page. */
-.project-sketch{display:block;width:100%;max-width:420px;height:auto;flex-shrink:1}
+/* Four project layers expand in place; the surrounding card stays still. */
+.project-stack{--skill-color:var(--accent);width:100%;max-width:500px;margin:0;position:relative;min-width:0}
+.stack-controls{height:24px;display:flex;justify-content:flex-end;align-items:center}
+.stack-pause{position:relative;z-index:2}
+.stack-scene{display:block;width:100%;height:auto;overflow:visible}
+.stack-layer{--stack-glow:0;color:var(--accent);cursor:default;outline:none}
+.stack-surface{fill:#1b2529;stroke:var(--accent);stroke-opacity:calc(.52 + var(--stack-glow) * .3);stroke-width:1.35;transition:fill .2s,stroke-opacity .2s}
+.stack-side{stroke:var(--accent);stroke-opacity:calc(.42 + var(--stack-glow) * .3);stroke-width:1.2}
+.stack-side-left{fill:#151c20}.stack-side-right{fill:#182126}
+.stack-symbol{opacity:calc(.72 + var(--stack-glow) * .25);transition:opacity .2s}
+.stack-layer.is-active .stack-surface,.stack-layer:focus-visible .stack-surface{fill:#22353a;stroke-opacity:1}
+.stack-layer.is-active .stack-side,.stack-layer:focus-visible .stack-side{stroke-opacity:.9}
+.stack-layer.is-active .stack-symbol,.stack-layer:focus-visible .stack-symbol{opacity:1;filter:drop-shadow(0 0 3px #48dce533)}
+.stack-caption{display:flex;align-items:baseline;justify-content:center;gap:9px;border-top:1px solid var(--line);padding:15px 0 0;font-size:14px;color:var(--muted)}
+.stack-caption strong{font:600 20px/1.4 var(--mono);color:var(--accent)}
+.stack-tooltip{position:fixed;z-index:110;max-width:min(280px,calc(100vw - 16px));padding:10px 13px;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:5px;background:var(--surface);pointer-events:none;font:11px/1.7 var(--mono)}
+.stack-tooltip strong{display:block;color:var(--accent);font-weight:500}.stack-tooltip span{display:block;color:var(--muted);font-size:10px}
+/* Interior cubie walls stay opaque but never draw stray edge fragments. */
+.welcome-page .cubie-face:not(.cubie-exterior){border-color:transparent}
+.welcome-page .cubie-face{-webkit-backface-visibility:hidden}
 .welcome-page .site-footer{justify-content:flex-end}
 
 /* Mobile Home keeps the introductions and links, with no decorative panels. */

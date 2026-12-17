@@ -9,11 +9,11 @@
   <link rel="preload" href="assets/fonts/ibm-plex-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261211b">
   <link rel="stylesheet" href="style.css?v=20261211c">
-  <link rel="stylesheet" href="home.css?v=20261211c">
+  <link rel="stylesheet" href="home.css?v=20261217">
   <script src="content.js" defer></script>
   <script src="stats.js?v=20261016" defer></script>
   <script src="activity.js?v=20261016" defer></script>
-  <script src="script.js?v=20261211c" defer></script><script src="home-interactions.js" defer></script>
+  <script src="script.js?v=20261217" defer></script><script src="home-interactions.js?v=20261217" defer></script><script src="project-stack.js?v=20261217" defer></script>
 </head>
 <body id="top" class="welcome-page"><script src="pointer.js?v=20261019"></script>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,39 +60,48 @@
  </svg>
 </figure></div></div></section>
 
-      <a class="intro-card projects-intro" href="projects.html" aria-labelledby="projects-title">
-        <div class="card-art" aria-hidden="true">
-          <svg class="project-sketch" viewBox="0 0 420 280" fill="none">
-            <rect x="25" y="29" width="370" height="222" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-            <path d="M25 62h370" stroke="var(--line)"/>
-            <circle cx="43" cy="46" r="3" fill="var(--pink)"/><circle cx="56" cy="46" r="3" fill="var(--dim)"/><circle cx="69" cy="46" r="3" fill="var(--dim)"/>
-            <path d="M191 62v189" stroke="var(--line)"/>
-            <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m76 96-11 10 11 10m44-20 11 10-11 10m-18-26-8 32"/>
+      <article class="intro-card projects-intro" data-card-href="projects.html" aria-labelledby="projects-title">
+        <div class="card-art">
+          <figure id="project-stack" class="project-stack" data-project-stack aria-label="Four layers of what I build">
+            <div class="stack-controls"><button class="skills-pause stack-pause" type="button" data-stack-pause aria-label="Pause project stack animation" aria-pressed="false" title="Pause project stack animation" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg></button></div>
+            <svg class="stack-scene" viewBox="0 0 600 470" aria-label="Security outcomes, data and analysis, systems and automation, and code and development" role="group">
+            <g class="stack-layer" data-stack-layer="3" data-layer-title="Code and development" data-layer-detail="Python · scripting · tooling" transform="translate(0 300.0)" tabindex="0" role="img" aria-label="Code and development: Python · scripting · tooling" aria-describedby="project-stack-tooltip">
+              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
+              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
+              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
+              <g class="stack-symbol" transform="translate(279 61) scale(1.75)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-7 7 7 7m8-14 7 7-7 7m-3-16-2 18"/></g>
             </g>
-            <g stroke="var(--line)" stroke-width="4" stroke-linecap="round">
-              <path d="M58 146h90m-90 17h62m-62 17h79m-79 17h46"/>
+            <g class="stack-layer" data-stack-layer="2" data-layer-title="Systems and automation" data-layer-detail="Connected tools · repeatable workflows" transform="translate(0 200.0)" tabindex="0" role="img" aria-label="Systems and automation: Connected tools · repeatable workflows" aria-describedby="project-stack-tooltip">
+              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
+              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
+              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
+              <g class="stack-symbol" transform="translate(279 61) scale(1.75)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></g>
             </g>
-            <g stroke="var(--accent)" stroke-opacity=".65" stroke-width="1.5">
-              <path d="M225 119h43v-26h57m-57 26v39h57"/>
+            <g class="stack-layer" data-stack-layer="1" data-layer-title="Data and analysis" data-layer-detail="Telemetry · enrichment · evidence" transform="translate(0 100.0)" tabindex="0" role="img" aria-label="Data and analysis: Telemetry · enrichment · evidence" aria-describedby="project-stack-tooltip">
+              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
+              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
+              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
+              <g class="stack-symbol" transform="translate(279 61) scale(1.75)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></g>
             </g>
-            <rect x="214" y="108" width="22" height="22" rx="4" fill="var(--bg)" stroke="var(--accent)"/>
-            <rect x="314" y="82" width="22" height="22" rx="4" fill="var(--bg)" stroke="var(--accent)"/>
-            <rect x="314" y="147" width="22" height="22" rx="4" fill="var(--bg)" stroke="var(--pink)"/>
-            <path d="M221 119h8m-4-4v8m96-30h8m-8 65h8" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round"/>
-            <rect x="214" y="200" width="143" height="22" rx="3" fill="var(--bg)" stroke="var(--line)"/>
-            <path d="M225 211h75" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="345" cy="211" r="3" fill="var(--green)"/>
-          </svg>
+            <g class="stack-layer" data-stack-layer="0" data-layer-title="Security outcomes" data-layer-detail="Detections · investigations · response" transform="translate(0 0.0)" tabindex="0" role="img" aria-label="Security outcomes: Detections · investigations · response" aria-describedby="project-stack-tooltip">
+              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
+              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
+              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
+              <g class="stack-symbol" transform="translate(279 61) scale(1.75)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z"/><path d="m8 12 3 3 5-6"/></g>
+            </g>
+            </svg>
+            <figcaption class="stack-caption"><strong data-project-count>7</strong> <span data-project-count-label>projects</span></figcaption>
+            <div class="stack-tooltip" id="project-stack-tooltip" role="tooltip" hidden><strong></strong><span></span></div>
+          </figure>
         </div>
         <div class="card-copy">
           <p class="card-index">03 / THINGS I'VE BUILT</p>
           <h2 id="projects-title">I write about my projects<span class="accent">.</span></h2>
           <p class="card-description">From automating a SOC workflow to building a Python IOC analyzer, I like making things that put what I've learned to work.</p>
           <p class="card-description">Take a look at what I built, how it works, and the problems I worked through.</p>
-          <span class="card-link">Explore my projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+          <a class="card-link" href="projects.html">Explore my projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
-      </a>
+      </article>
 
       <a class="intro-card blogs-intro" href="blogs.html" aria-labelledby="blogs-title">
         <div class="card-art" aria-hidden="true">
