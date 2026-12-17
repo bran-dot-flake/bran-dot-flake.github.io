@@ -9,11 +9,11 @@
   <link rel="preload" href="assets/fonts/ibm-plex-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261211b">
   <link rel="stylesheet" href="style.css?v=20261217">
-  <link rel="stylesheet" href="home.css?v=20261217c">
+  <link rel="stylesheet" href="home.css?v=20261217d">
   <script src="content.js" defer></script>
   <script src="stats.js?v=20261016" defer></script>
   <script src="activity.js?v=20261016" defer></script>
-  <script src="script.js?v=20261217" defer></script><script src="home-interactions.js?v=20261217" defer></script><script src="project-stack.js?v=20261217c" defer></script>
+  <script src="script.js?v=20261217" defer></script><script src="home-interactions.js?v=20261217" defer></script><script src="project-stack.js?v=20261217d" defer></script>
 </head>
 <body id="top" class="welcome-page"><script src="pointer.js?v=20261019"></script>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,35 +62,30 @@
 
       <article class="intro-card projects-intro" data-card-href="projects.html" aria-labelledby="projects-title">
         <div class="card-art">
-          <figure id="project-stack" class="project-stack" data-project-stack aria-label="Four layers of what I build">
-            <div class="stack-controls"><span class="stack-count"><span data-project-count>7</span> <span data-project-count-label>projects</span></span><button class="skills-pause stack-pause" type="button" data-stack-pause aria-label="Pause project stack animation" aria-pressed="false" title="Pause project stack animation" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg></button></div>
-            <svg class="stack-scene" viewBox="0 0 600 470" aria-label="Security outcomes, data and analysis, systems and automation, and code and development" role="group">
-            <g class="stack-layer" data-stack-layer="3" data-layer-title="Code and development" data-layer-detail="Python · scripting · tooling" transform="translate(0 183.00)" tabindex="0" role="img" aria-label="Code and development: Python · scripting · tooling" aria-describedby="project-stack-tooltip">
-              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
-              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
-              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
-              <g class="stack-symbol" transform="translate(264 58) scale(3)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-7 7 7 7m8-14 7 7-7 7m-3-16-2 18"/></g>
-            </g>
-            <g class="stack-layer" data-stack-layer="2" data-layer-title="Systems and automation" data-layer-detail="Connected tools · repeatable workflows" transform="translate(0 161.00)" tabindex="0" role="img" aria-label="Systems and automation: Connected tools · repeatable workflows" aria-describedby="project-stack-tooltip">
-              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
-              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
-              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
-              <g class="stack-symbol" transform="translate(264 58) scale(3)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></g>
-            </g>
-            <g class="stack-layer" data-stack-layer="1" data-layer-title="Data and analysis" data-layer-detail="Telemetry · enrichment · evidence" transform="translate(0 139.00)" tabindex="0" role="img" aria-label="Data and analysis: Telemetry · enrichment · evidence" aria-describedby="project-stack-tooltip">
-              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
-              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
-              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
-              <g class="stack-symbol" transform="translate(264 58) scale(3)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></g>
-            </g>
-            <g class="stack-layer" data-stack-layer="0" data-layer-title="Security outcomes" data-layer-detail="Detections · investigations · response" transform="translate(0 117.00)" tabindex="0" role="img" aria-label="Security outcomes: Detections · investigations · response" aria-describedby="project-stack-tooltip">
-              <path class="stack-side stack-side-left" d="M95 82 300 146v13L95 95Z"/>
-              <path class="stack-side stack-side-right" d="m300 146 205-64v13l-205 64Z"/>
-              <path class="stack-surface" d="M300 18 505 82 300 146 95 82Z"/>
-              <g class="stack-symbol" transform="translate(264 58) scale(3)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z"/><path d="m8 12 3 3 5-6"/></g>
-            </g>
+          <figure id="project-stack" class="project-stack" data-project-stack aria-label="How I build projects: plan, build, test, and refine">
+            <div class="stack-controls"><span class="stack-count"><span data-project-count>7</span> <span data-project-count-label>projects</span></span><button class="skills-pause stack-pause" type="button" data-stack-pause aria-label="Pause project cycle rotation" aria-pressed="false" title="Pause project cycle rotation" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg></button></div>
+            <svg class="cycle-scene" viewBox="0 0 600 470" role="group" aria-label="An iterative project cycle">
+              <g class="cycle-rotor" transform="translate(300 235)">
+              <g class="cycle-step" data-cycle-step="0" data-layer-title="Plan" data-layer-detail="Choose a problem, explore the tools, and map a useful approach." transform="rotate(0)" tabindex="0" role="img" aria-label="Plan: Choose a problem, explore the tools, and map a useful approach." aria-describedby="project-stack-tooltip">
+                <path class="cycle-arrow" d="M-107.06 -118.90 A160 160 0 0 1 75.12 -141.27 L81.69 -153.63 L92.15 -85.93 L36.62 -68.87 L43.19 -81.23 A92 92 0 0 0 -61.56 -68.37 Z"/>
+                <g class="cycle-label" transform="translate(0 -126) rotate(0)"><g transform="translate(-13 -24) scale(1.1)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5v18h14V3h-3M9 2h6v4H9zM8 11h8m-8 4h6"/></g><text text-anchor="middle" y="20">Plan</text></g>
+              </g>
+              <g class="cycle-step" data-cycle-step="1" data-layer-title="Build" data-layer-detail="Connect systems, write code, and turn the idea into a working project." transform="rotate(90)" tabindex="0" role="img" aria-label="Build: Connect systems, write code, and turn the idea into a working project." aria-describedby="project-stack-tooltip">
+                <path class="cycle-arrow" d="M-107.06 -118.90 A160 160 0 0 1 75.12 -141.27 L81.69 -153.63 L92.15 -85.93 L36.62 -68.87 L43.19 -81.23 A92 92 0 0 0 -61.56 -68.37 Z"/>
+                <g class="cycle-label" transform="translate(0 -126) rotate(-90)"><g transform="translate(-13 -24) scale(1.1)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-7 7 7 7m8-14 7 7-7 7m-3-16-2 18"/></g><text text-anchor="middle" y="20">Build</text></g>
+              </g>
+              <g class="cycle-step" data-cycle-step="2" data-layer-title="Test" data-layer-detail="Validate the behavior, inspect the evidence, and check the results." transform="rotate(180)" tabindex="0" role="img" aria-label="Test: Validate the behavior, inspect the evidence, and check the results." aria-describedby="project-stack-tooltip">
+                <path class="cycle-arrow" d="M-107.06 -118.90 A160 160 0 0 1 75.12 -141.27 L81.69 -153.63 L92.15 -85.93 L36.62 -68.87 L43.19 -81.23 A92 92 0 0 0 -61.56 -68.37 Z"/>
+                <g class="cycle-label" transform="translate(0 -126) rotate(-180)"><g transform="translate(-13 -24) scale(1.1)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z"/></g><text text-anchor="middle" y="20">Test</text></g>
+              </g>
+              <g class="cycle-step" data-cycle-step="3" data-layer-title="Refine" data-layer-detail="Document what worked, improve the rough edges, and build on what I learned." transform="rotate(270)" tabindex="0" role="img" aria-label="Refine: Document what worked, improve the rough edges, and build on what I learned." aria-describedby="project-stack-tooltip">
+                <path class="cycle-arrow" d="M-107.06 -118.90 A160 160 0 0 1 75.12 -141.27 L81.69 -153.63 L92.15 -85.93 L36.62 -68.87 L43.19 -81.23 A92 92 0 0 0 -61.56 -68.37 Z"/>
+                <g class="cycle-label" transform="translate(0 -126) rotate(-270)"><g transform="translate(-13 -24) scale(1.1)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5M8 12h8m-4-4 4 4-4 4"/></g><text text-anchor="middle" y="20">Refine</text></g>
+              </g>
+              </g>
+              <g class="cycle-core" transform="translate(300 235)" aria-hidden="true"><circle r="51"/><g transform="translate(-25 -25) scale(2.1)" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-7 7 7 7m8-14 7 7-7 7m-3-16-2 18"/></g></g>
             </svg>
-            <figcaption class="skills-caption stack-caption"><div class="skills-selectors" aria-label="Choose a stack stage" hidden><button class="skills-dot" type="button" data-stack-select="0" aria-label="Show closed stack" aria-pressed="true" title="Closed"></button><button class="skills-dot" type="button" data-stack-select="1" aria-label="Show expanded stack" aria-pressed="false" title="Expanded"></button></div></figcaption>
+            <figcaption class="skills-caption stack-caption"><div class="skills-selectors" aria-label="Choose a project stage" hidden><button class="skills-dot" type="button" data-cycle-select="0" aria-label="Show plan stage" aria-pressed="true" title="Plan"></button><button class="skills-dot" type="button" data-cycle-select="1" aria-label="Show build stage" aria-pressed="false" title="Build"></button><button class="skills-dot" type="button" data-cycle-select="2" aria-label="Show test stage" aria-pressed="false" title="Test"></button><button class="skills-dot" type="button" data-cycle-select="3" aria-label="Show refine stage" aria-pressed="false" title="Refine"></button></div></figcaption>
             <div class="stack-tooltip" id="project-stack-tooltip" role="tooltip" hidden><strong></strong><span></span></div>
           </figure>
         </div>

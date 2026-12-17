@@ -1,107 +1,82 @@
-/* Quick, eased moves between two long rests; hover opens the project layers. */
+/* A slow project cycle; labels stay upright as the arrows turn. */
 (() => {
   'use strict';
   const visual = document.querySelector('[data-project-stack]');
   if (!visual) return;
-  const layers = [...visual.querySelectorAll('[data-stack-layer]')];
+  const scene = visual.querySelector('.cycle-scene');
+  const rotor = visual.querySelector('.cycle-rotor');
+  const steps = [...visual.querySelectorAll('[data-cycle-step]')];
+  const selectors = [...visual.querySelectorAll('[data-cycle-select]')];
   const pause = visual.querySelector('[data-stack-pause]');
-  const scene = visual.querySelector('.stack-scene');
-  const selectors = [...visual.querySelectorAll('[data-stack-select]')];
   const tooltip = visual.querySelector('.stack-tooltip');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   document.body.append(tooltip);
-  let paused = reduced.matches, visible = false, held = false, pointer = null;
-  const CLOSED = 22, OPEN = 100, CYCLE = 8000, OPEN_REST = 3200;
-  let elapsed = reduced.matches ? OPEN_REST : 0, previous = null, frame = null;
-  let gap = reduced.matches ? OPEN : CLOSED, move = null, counted = false, activeLayer = null;
+  let angle = 0, previous = null, frame = null, turn = null, pointer = null;
+  let paused = reduced.matches, held = false, visible = false, counted = false, activeStep = null, currentStage = -1;
   const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
-  function openness(t) {
-    if (t < .3 || t >= .9) return 0;
-    if (t < .4) return ease((t - .3) / .1);
-    if (t < .8) return 1;
-    return 1 - ease((t - .8) / .1);
-  }
-  function moveTo(target) {
-    move = reduced.matches || Math.abs(target - gap) < .03 ? null : { from: gap, to: target, time: 0 };
-    if (!move) gap = target;
-  }
-  function focusedLayer() {
-    const focused = document.activeElement;
-    return focused?.matches('[data-stack-layer]:focus-visible') && visual.contains(focused) ? focused : null;
-  }
   function draw() {
-    layers.forEach(layer => {
-      const i = Number(layer.dataset.stackLayer);
-      layer.setAttribute('transform', `translate(0 ${(232 + (i - 1.5) * gap - 82).toFixed(2)})`);
-      const wave = (elapsed % CYCLE - (3300 + (3 - i) * 530)) / 850;
-      const glow = wave > 0 && wave < 1 ? Math.sin(wave * Math.PI) : 0;
-      layer.style.setProperty('--stack-glow', glow.toFixed(3));
+    rotor.setAttribute('transform', `translate(300 235) rotate(${angle.toFixed(3)})`);
+    steps.forEach((step, i) => {
+      step.querySelector('.cycle-label').setAttribute('transform', `translate(0 -126) rotate(${(-angle - i * 90).toFixed(3)})`);
     });
-    const stage = gap >= (OPEN + CLOSED) / 2 ? 1 : 0;
-    visual.dataset.stackState = stage ? 'open' : 'closed';
-    selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
+    const stage = ((Math.round(-angle / 90) % 4) + 4) % 4;
+    if (stage !== currentStage) {
+      selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
+      visual.style.setProperty('--skill-color', ['var(--cyan)', 'var(--accent)', 'var(--amber)', 'var(--pink)'][stage]);
+      currentStage = stage;
+    }
   }
   function tick(now) {
     frame = null;
     const dt = previous === null ? 0 : Math.min(64, now - previous);
     previous = now;
-    if (move) {
-      move.time = Math.min(550, move.time + dt);
-      gap = move.from + (move.to - move.from) * ease(move.time / 550);
-      if (move.time === 550) move = null;
-    } else if (!paused && !held) {
-      elapsed += dt;
-      gap = CLOSED + openness(elapsed % CYCLE / CYCLE) * (OPEN - CLOSED);
-    }
+    if (turn) {
+      turn.time = Math.min(650, turn.time + dt);
+      angle = turn.from + (turn.to - turn.from) * ease(turn.time / 650);
+      if (turn.time === 650) turn = null;
+    } else if (!paused && !held) angle = (angle + dt * 360 / 48000) % 360;
     draw();
-    if (held) {
-      const hit = pointer && document.elementFromPoint(pointer.x, pointer.y);
-      const layer = hit?.closest('[data-stack-layer]') || focusedLayer();
-      highlight(layer && visual.contains(layer) ? layer : null);
-    }
-    if (visible && !document.hidden && ((!paused && !held) || move)) frame = requestAnimationFrame(tick);
+    if (visible && !document.hidden && ((!paused && !held) || turn)) frame = requestAnimationFrame(tick);
     else previous = null;
   }
   function sync() {
     pause.setAttribute('aria-pressed', String(paused));
-    pause.setAttribute('aria-label', paused ? 'Resume project stack animation' : 'Pause project stack animation');
+    pause.setAttribute('aria-label', paused ? 'Resume project cycle rotation' : 'Pause project cycle rotation');
     pause.title = pause.getAttribute('aria-label');
     pause.classList.toggle('is-paused', paused);
     cancelAnimationFrame(frame); frame = null; previous = null;
-    if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (visible && !document.hidden && ((!paused && !held) || turn)) frame = requestAnimationFrame(tick);
   }
-  function highlight(layer) {
-    if (layer !== activeLayer) {
-      layers.forEach(item => item.classList.toggle('is-active', item === layer));
-      activeLayer = layer;
-      if (layer) {
-        tooltip.querySelector('strong').textContent = layer.dataset.layerTitle;
-        tooltip.querySelector('span').textContent = layer.dataset.layerDetail;
-        tooltip.style.setProperty('--layer-color', getComputedStyle(layer).getPropertyValue('--layer-color'));
+  function focusedStep() {
+    const focused = document.activeElement;
+    return focused?.matches('[data-cycle-step]:focus-visible') && visual.contains(focused) ? focused : null;
+  }
+  function highlight(step) {
+    if (step !== activeStep) {
+      steps.forEach(item => item.classList.toggle('is-active', item === step));
+      activeStep = step;
+      if (step) {
+        tooltip.querySelector('strong').textContent = step.dataset.layerTitle;
+        tooltip.querySelector('span').textContent = step.dataset.layerDetail;
+        tooltip.style.setProperty('--layer-color', getComputedStyle(step).getPropertyValue('--layer-color'));
       }
     }
-    tooltip.hidden = !layer;
-    if (!layer) return;
-    const rect = layer.getBoundingClientRect();
-    const box = tooltip.getBoundingClientRect();
-    const atPointer = pointer && layer.contains(document.elementFromPoint(pointer.x, pointer.y));
+    tooltip.hidden = !step;
+    if (!step) return;
+    const rect = step.getBoundingClientRect(), box = tooltip.getBoundingClientRect();
+    const atPointer = pointer && step.contains(document.elementFromPoint(pointer.x, pointer.y));
     const x = atPointer ? pointer.x : rect.left + rect.width / 2;
     const y = atPointer ? pointer.y : rect.top + rect.height / 2;
     tooltip.style.left = `${Math.max(8, Math.min(x + 18, innerWidth - box.width - 8))}px`;
     tooltip.style.top = `${Math.max(8, Math.min(y + 18, innerHeight - box.height - 8))}px`;
   }
   function hitTest() {
-    const hit = pointer ? document.elementFromPoint(pointer.x, pointer.y) : null;
-    const focused = focusedLayer();
+    const hit = pointer && document.elementFromPoint(pointer.x, pointer.y);
+    const focused = focusedStep();
     const nextHeld = !!(hit && scene.contains(hit)) || !!focused;
-    if (held !== nextHeld) {
-      held = nextHeld;
-      if (held) moveTo(OPEN);
-      else elapsed = OPEN_REST;
-      sync();
-    }
-    const layer = hit?.closest('[data-stack-layer]') || focused;
-    highlight(layer && visual.contains(layer) ? layer : null);
+    if (nextHeld !== held) { held = nextHeld; sync(); }
+    const step = hit?.closest('[data-cycle-step]') || focused;
+    highlight(step && visual.contains(step) ? step : null);
   }
   document.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
@@ -114,27 +89,20 @@
   });
   visual.addEventListener('focusin', hitTest);
   visual.addEventListener('focusout', () => requestAnimationFrame(hitTest));
-  // Mouse inspection must not move keyboard focus to SVG layers or flash a focus ring.
   scene.addEventListener('pointerdown', event => {
-    if (event.target.closest('[data-stack-layer]')) event.preventDefault();
+    if (event.target.closest('[data-cycle-step]')) event.preventDefault();
   });
   visual.addEventListener('keydown', event => { if (event.key === 'Escape') highlight(null); });
-  pause.hidden = false;
-  visual.querySelector('.skills-selectors').hidden = false;
   selectors.forEach((button, i) => button.addEventListener('click', () => {
-    elapsed = i ? OPEN_REST : 0;
-    moveTo(i ? OPEN : CLOSED);
+    const delta = ((-i * 90 - angle) % 360 + 540) % 360 - 180;
+    if (reduced.matches) { angle += delta; draw(); }
+    else turn = { from: angle, to: angle + delta, time: 0 };
     sync();
   }));
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    move = null;
-    if (!paused && !held) moveTo(CLOSED + openness(elapsed % CYCLE / CYCLE) * (OPEN - CLOSED));
-    sync();
-  });
-  reduced.addEventListener('change', () => {
-    paused = reduced.matches; elapsed = OPEN_REST; gap = OPEN; move = null; draw(); sync();
-  });
+  pause.hidden = false;
+  visual.querySelector('.skills-selectors').hidden = false;
+  pause.addEventListener('click', () => { paused = !paused; turn = null; sync(); });
+  reduced.addEventListener('change', () => { paused = reduced.matches; turn = null; sync(); });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = null; tooltip.hidden = true; });
   window.addEventListener('pageshow', sync);
@@ -149,7 +117,7 @@
       if (!count) return;
       visual.querySelector('[data-project-count]').textContent = count;
       visual.querySelector('[data-project-count-label]').textContent = count === 1 ? 'project' : 'projects';
-    } catch (_) { /* Keep the published HTML count when offline. */ }
+    } catch (_) { /* Keep the published count when offline. */ }
   }
   draw();
   if ('IntersectionObserver' in window) {

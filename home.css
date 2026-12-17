@@ -133,24 +133,23 @@
 .intro-card[data-card-href="practice.html"].is-hovered{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.welcome-page .cert-preview.is-hovered,.intro-card[data-card-href="practice.html"].is-hovered{transform:none}}
 
-/* Match the cube's header, fixed stage, and compact two-state footer. */
+/* The project cycle shares the cube's fixed header, stage, and footer. */
 .projects-intro .card-art{padding:14px}
 .project-stack{--skill-color:var(--accent);width:100%;margin:0;position:relative;min-width:0}
 .stack-controls{height:36px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center}
 .stack-count{font:8px/1.6 var(--mono);letter-spacing:1.4px;color:var(--dim);text-transform:uppercase}
 .stack-pause{position:relative;z-index:2}
-.stack-scene{display:block;width:100%;height:330px;overflow:visible;user-select:none;-webkit-tap-highlight-color:transparent}
-.stack-layer{--stack-glow:0;--layer-color:var(--accent);color:var(--layer-color);cursor:default;outline:none}
-.stack-layer[data-stack-layer="1"]{--layer-color:var(--cyan)}
-.stack-layer[data-stack-layer="2"]{--layer-color:var(--amber)}
-.stack-layer[data-stack-layer="3"]{--layer-color:var(--pink)}
-.stack-surface{fill:color-mix(in srgb,var(--layer-color) 5%,#1b2024);stroke:var(--layer-color);stroke-opacity:calc(.55 + var(--stack-glow) * .3);stroke-width:1.35;transition:fill .18s}
-.stack-side{stroke:var(--layer-color);stroke-opacity:calc(.45 + var(--stack-glow) * .3);stroke-width:1.2}
-.stack-side-left{fill:#15191d}.stack-side-right{fill:#1b2024}
-.stack-symbol{opacity:calc(.8 + var(--stack-glow) * .2);pointer-events:none}
-.stack-layer.is-active .stack-surface,.stack-layer:focus-visible .stack-surface{fill:color-mix(in srgb,var(--layer-color) 13%,#1b2024);stroke-opacity:1}
-.stack-layer.is-active .stack-side,.stack-layer:focus-visible .stack-side{stroke-opacity:.9}
-.stack-layer.is-active .stack-symbol,.stack-layer:focus-visible .stack-symbol{opacity:1}
+.cycle-scene{display:block;width:100%;height:330px;overflow:visible;user-select:none;-webkit-tap-highlight-color:transparent}
+.cycle-step{--layer-color:var(--cyan);color:var(--layer-color);outline:none;cursor:default}
+.cycle-step[data-cycle-step="1"]{--layer-color:var(--accent)}
+.cycle-step[data-cycle-step="2"]{--layer-color:var(--amber)}
+.cycle-step[data-cycle-step="3"]{--layer-color:var(--pink)}
+.cycle-arrow{fill:color-mix(in srgb,var(--layer-color) 8%,#1b2024);stroke:var(--layer-color);stroke-opacity:.66;stroke-width:1.4;stroke-linejoin:round;transition:fill .18s,stroke-opacity .18s}
+.cycle-label{pointer-events:none}
+.cycle-label text{fill:currentColor;font:500 13px var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.cycle-step.is-active .cycle-arrow,.cycle-step:focus-visible .cycle-arrow{fill:color-mix(in srgb,var(--layer-color) 18%,#1b2024);stroke-opacity:1}
+.cycle-core{color:var(--dim);pointer-events:none}
+.cycle-core circle{fill:var(--bg);stroke:var(--line);stroke-width:1;stroke-dasharray:2 6}
 .welcome-page .stack-caption{height:35px;padding:6px 10px}
 .stack-tooltip{--layer-color:var(--accent);position:fixed;z-index:110;max-width:min(280px,calc(100vw - 16px));padding:10px 13px;border:1px solid color-mix(in srgb,var(--layer-color) 50%,var(--line));border-radius:5px;background:var(--surface);pointer-events:none;font:11px/1.7 var(--mono)}
 .stack-tooltip strong{display:block;color:var(--layer-color);font-weight:500}.stack-tooltip span{display:block;color:var(--muted);font-size:10px}
