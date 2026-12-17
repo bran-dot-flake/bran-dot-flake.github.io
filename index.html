@@ -9,11 +9,11 @@
   <link rel="preload" href="assets/fonts/ibm-plex-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261211b">
   <link rel="stylesheet" href="style.css?v=20261217">
-  <link rel="stylesheet" href="home.css?v=20261217e">
+  <link rel="stylesheet" href="home.css?v=20261217f">
   <script src="content.js" defer></script>
   <script src="stats.js?v=20261016" defer></script>
   <script src="activity.js?v=20261016" defer></script>
-  <script src="script.js?v=20261217" defer></script><script src="home-interactions.js?v=20261217" defer></script><script src="project-stack.js?v=20261217e" defer></script>
+  <script src="script.js?v=20261217" defer></script><script src="home-interactions.js?v=20261217f" defer></script><script src="project-stack.js?v=20261217f" defer></script><script src="article-deck.js?v=20261217" defer></script>
 </head>
 <body id="top" class="welcome-page"><script src="pointer.js?v=20261019"></script>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,24 +100,79 @@
         </div>
       </article>
 
-      <a class="intro-card blogs-intro" href="blogs.html" aria-labelledby="blogs-title">
-        <div class="card-art" aria-hidden="true">
-          <div class="notes-art">
-            <div class="notes-top"><span>FIELD NOTES</span><span>001 / OPEN</span></div>
-            <div class="note-label">INVESTIGATION / NOSIGNAL</div>
-            <div class="note-title">Notes from a<br>packet capture.</div>
-            <span class="notes-line"></span><span class="notes-line"></span><span class="notes-line"></span>
-            <div class="notes-steps"><span>OBSERVE</span><span>QUESTION</span><span>INVESTIGATE</span><span>DOCUMENT</span></div>
-          </div>
+      <article class="intro-card blogs-intro" data-card-href="blogs.html" aria-labelledby="blogs-title">
+        <div class="card-art">
+          <figure id="article-deck" class="article-deck" data-blog-deck aria-label="Browse my published articles">
+            <div class="stack-controls"><span class="stack-count"><span data-article-count>8</span> <span data-article-count-label>articles</span></span><button class="skills-pause" type="button" data-deck-pause aria-label="Pause article deck" aria-pressed="false" title="Pause article deck" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg></button></div>
+            <div class="deck-stage"><div class="deck-pile">
+                <a class="deck-sheet" data-depth="0" data-article-id="bedside-note" href="https://github.com/bran-dot-flake/Bedside-Hack-The-Box-Writeup" target="_blank" rel="noopener noreferrer" aria-label="Read Bedside: from PDF processing to root (opens in a new tab)">
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>01 / 08</span></span>
+                  <span class="deck-sheet-category">Offensive security</span>
+                  <h3>Bedside: from PDF processing to root</h3>
+                  <img class="deck-sheet-image" data-src="assets/bedside.svg?v=20261211c" src="assets/bedside.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet" data-depth="1" data-article-id="support-note" href="https://github.com/bran-dot-flake/Support-Hack-The-Box-Writeup" target="_blank" rel="noopener noreferrer" aria-label="Read Support: from SMB to SYSTEM (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>02 / 08</span></span>
+                  <span class="deck-sheet-category">Active Directory</span>
+                  <h3>Support: from SMB to SYSTEM</h3>
+                  <img class="deck-sheet-image" data-src="assets/support.svg?v=20261211c" src="assets/support.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet" data-depth="2" data-article-id="nosignal-note" href="https://github.com/bran-dot-flake/NoSignal-Hack-The-Box-Writeup" target="_blank" rel="noopener noreferrer" aria-label="Read NoSignal: following the CCTV traffic (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>03 / 08</span></span>
+                  <span class="deck-sheet-category">Network analysis</span>
+                  <h3>NoSignal: following the CCTV traffic</h3>
+                  <img class="deck-sheet-image" data-src="assets/nosignal.svg?v=20261211c" src="assets/nosignal.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet is-away" data-depth="3" data-article-id="splunk-note" href="https://github.com/bran-dot-flake/Threat-Hunting-with-Splunk-Hack-The-Box-Writeup" target="_blank" rel="noopener noreferrer" aria-label="Read Threat Hunting with Splunk (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>04 / 08</span></span>
+                  <span class="deck-sheet-category">Threat hunting</span>
+                  <h3>Threat Hunting with Splunk</h3>
+                  <img class="deck-sheet-image" data-src="assets/threat-hunt.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet is-away" data-depth="4" data-article-id="remote-access-note" href="https://github.com/bran-dot-flake/Remote_Access_Regret-Hack-The-Box-Writeup" target="_blank" rel="noopener noreferrer" aria-label="Read Remote Access Regret: tracing a tech support scam (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>05 / 08</span></span>
+                  <span class="deck-sheet-category">Digital forensics</span>
+                  <h3>Remote Access Regret: tracing a tech support scam</h3>
+                  <img class="deck-sheet-image" data-src="assets/remote-access.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet is-away" data-depth="5" data-article-id="connected-note" href="https://github.com/bran-dot-flake/Connected-Hack-The-Box-Writeup" target="_blank" rel="noopener noreferrer" aria-label="Read Connected: from FreePBX to root (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>06 / 08</span></span>
+                  <span class="deck-sheet-category">Offensive security</span>
+                  <h3>Connected: from FreePBX to root</h3>
+                  <img class="deck-sheet-image" data-src="assets/connected.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet is-away" data-depth="6" data-article-id="packets-note" href="https://github.com/bran-dot-flake/Network-Traffic-Analysis-with-Wireshark" target="_blank" rel="noopener noreferrer" aria-label="Read What the packets reveal (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>07 / 08</span></span>
+                  <span class="deck-sheet-category">Network analysis</span>
+                  <h3>What the packets reveal</h3>
+                  <img class="deck-sheet-image" data-src="assets/packets.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+                <a class="deck-sheet is-away" data-depth="7" data-article-id="soc-note" href="https://github.com/bran-dot-flake/Automated-SOC-Pipeline-Using-Wazuh-Shuffle-and-TheHive" target="_blank" rel="noopener noreferrer" aria-label="Read Connecting the SOC workflow (opens in a new tab)" aria-hidden="true" tabindex="-1" inert>
+                  <span class="deck-sheet-top"><span>FIELD NOTES</span><span data-sheet-index>08 / 08</span></span>
+                  <span class="deck-sheet-category">SOC automation</span>
+                  <h3>Connecting the SOC workflow</h3>
+                  <img class="deck-sheet-image" data-src="assets/pipeline.svg?v=20261211c" width="720" height="400" alt="" loading="lazy">
+                  <span class="deck-sheet-bottom">Read article<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                </a>
+            </div></div>
+            <figcaption class="skills-caption deck-caption"><div class="skills-selectors" data-deck-selectors aria-label="Choose an article" hidden><button class="skills-dot" type="button" data-article-select="0" aria-label="Show Bedside: from PDF processing to root" aria-pressed="true" title="Bedside: from PDF processing to root"></button><button class="skills-dot" type="button" data-article-select="1" aria-label="Show Support: from SMB to SYSTEM" aria-pressed="false" title="Support: from SMB to SYSTEM"></button><button class="skills-dot" type="button" data-article-select="2" aria-label="Show NoSignal: following the CCTV traffic" aria-pressed="false" title="NoSignal: following the CCTV traffic"></button><button class="skills-dot" type="button" data-article-select="3" aria-label="Show Threat Hunting with Splunk" aria-pressed="false" title="Threat Hunting with Splunk"></button><button class="skills-dot" type="button" data-article-select="4" aria-label="Show Remote Access Regret: tracing a tech support scam" aria-pressed="false" title="Remote Access Regret: tracing a tech support scam"></button><button class="skills-dot" type="button" data-article-select="5" aria-label="Show Connected: from FreePBX to root" aria-pressed="false" title="Connected: from FreePBX to root"></button><button class="skills-dot" type="button" data-article-select="6" aria-label="Show What the packets reveal" aria-pressed="false" title="What the packets reveal"></button><button class="skills-dot" type="button" data-article-select="7" aria-label="Show Connecting the SOC workflow" aria-pressed="false" title="Connecting the SOC workflow"></button></div></figcaption>
+          </figure>
         </div>
         <div class="card-copy">
           <p class="card-index">04 / THINGS I'M LEARNING</p>
           <h2 id="blogs-title">I share what I learn<br>through my blogs<span class="accent">.</span></h2>
           <p class="card-description">Lab writeups, packet captures, threat hunts, and the clues that led me to an answer.</p>
           <p class="card-description">I document my thought process so I can revisit what I learned and help someone else learn something, too.</p>
-          <span class="card-link">Read my blogs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+          <a class="card-link" href="blogs.html">Read my blogs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
-      </a>
+      </article>
 
       <section id="credentials" class="home-credentials"><div class="section-heading"><div><p class="eyebrow">FOUNDATIONS & NEXT STEPS</p><h2>Certifications<span class="accent">.</span></h2><p>I build my security knowledge and put it into practice.</p></div><a class="section-link" href="certifications.html">View certifications</a></div><div class="cert-preview-grid"><a class="cert-preview tone-pink" href="certifications.html#security-plus"><div class="cert-monogram small cert-image"><img src="assets/security-plus.png" width="150" height="150" alt="" loading="lazy"></div><div><p class="card-category">CompTIA</p><h3>Security+</h3><span class="status">Certified</span></div></a><a class="cert-preview tone-green" href="certifications.html#cdsa"><div class="cert-monogram small cert-image"><img src="assets/cdsa.png" width="150" height="150" alt="" loading="lazy"></div><div><p class="card-category">Hack The Box</p><h3>CDSA</h3><span class="status">Certified</span></div></a><a class="cert-preview tone-cyan" href="certifications.html#sc-200"><div class="cert-monogram small cert-image"><img src="assets/sc200.png" width="150" height="150" alt="" loading="lazy"></div><div><p class="card-category">Microsoft</p><h3>SC-200</h3><span class="status">Certified</span></div></a><a class="cert-preview tone-amber" href="certifications.html#cpts"><div class="cert-monogram small cert-image"><img src="assets/cpts.png" width="150" height="150" alt="" loading="lazy"></div><div><p class="card-category">Hack The Box</p><h3>CPTS</h3><span class="status">Exam pending</span></div></a></div></section>
       <a class="intro-card about-intro" href="about.html" aria-labelledby="about-title">

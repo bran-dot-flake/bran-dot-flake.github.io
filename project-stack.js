@@ -14,7 +14,7 @@
   const pause = visual.querySelector('[data-stack-pause]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const details = ['Problem · tools · approach', 'Code · connect · automate', 'Validate · inspect · verify', 'Document · improve · repeat'];
-  let angle = 0, previous = null, frame = null, turn = null, pointer = null;
+  let angle = 0, previous = null, frame = null, turn = null, pointer = null, restTimer = null, settledStage = 0;
   let paused = reduced.matches, held = false, visible = false, counted = false, activeStep = null, currentStage = -1;
   let layout = null;
   const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
@@ -23,7 +23,7 @@
     steps.forEach((step, i) => {
       step.querySelector('.cycle-label').setAttribute('transform', `translate(0 -150) rotate(${(-angle - i * 90).toFixed(3)})`);
     });
-    const selected = activeStep ? Number(activeStep.dataset.cycleStep) : turn ? turn.stage : ((Math.round(-angle / 90) % 4) + 4) % 4;
+    const selected = activeStep ? Number(activeStep.dataset.cycleStep) : turn ? turn.stage : settledStage;
     if (selected !== currentStage) {
       selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
       steps.forEach((step, i) => step.classList.toggle('is-active', i === selected));
@@ -55,22 +55,34 @@
     frame = null;
     const dt = previous === null ? 0 : Math.min(64, now - previous);
     previous = now;
-    if (turn) {
-      turn.time = Math.min(650, turn.time + dt);
-      angle = turn.from + (turn.to - turn.from) * ease(turn.time / 650);
-      if (turn.time === 650) turn = null;
-    } else if (!paused && !held) angle = (angle + dt * 360 / 48000) % 360;
+    if (!turn) return;
+    turn.time = Math.min(850, turn.time + dt);
+    angle = turn.from + (turn.to - turn.from) * ease(turn.time / 850);
+    if (turn.time === 850) {
+      settledStage = turn.stage; angle = turn.to; turn = null;
+      draw(); sync(); return;
+    }
     draw();
-    if (visible && !document.hidden && ((!paused && !held) || turn)) frame = requestAnimationFrame(tick);
+    if (visible && !document.hidden && !held && (!paused || turn.manual)) frame = requestAnimationFrame(tick);
     else previous = null;
   }
+  function turnTo(next, manual = false) {
+    clearTimeout(restTimer); restTimer = null;
+    const delta = manual ? ((-next * 90 - angle) % 360 + 540) % 360 - 180 : -90;
+    if (reduced.matches) { angle += delta; settledStage = next; turn = null; }
+    else turn = { from: angle, to: angle + delta, time: 0, stage: next, manual };
+    draw(); sync();
+  }
   function sync() {
+    clearTimeout(restTimer); restTimer = null;
     pause.setAttribute('aria-pressed', String(paused));
     pause.setAttribute('aria-label', paused ? 'Resume project cycle rotation' : 'Pause project cycle rotation');
     pause.title = pause.getAttribute('aria-label');
     pause.classList.toggle('is-paused', paused);
     cancelAnimationFrame(frame); frame = null; previous = null;
-    if (visible && !document.hidden && ((!paused && !held) || turn)) frame = requestAnimationFrame(tick);
+    if (!visible || document.hidden || held) return;
+    if (turn && (!paused || turn.manual)) frame = requestAnimationFrame(tick);
+    else if (!turn && !paused) restTimer = setTimeout(() => turnTo((settledStage + 1) % 4), 5800);
   }
   function focusedStep() {
     const focused = document.activeElement;
@@ -100,19 +112,17 @@
     if (event.target.closest('[data-cycle-step],[data-cycle-head]')) event.preventDefault();
   });
   visual.addEventListener('keydown', event => { if (event.key === 'Escape') { activeStep = null; draw(); } });
-  selectors.forEach((button, i) => button.addEventListener('click', () => {
-    const delta = ((-i * 90 - angle) % 360 + 540) % 360 - 180;
-    if (reduced.matches) { angle += delta; draw(); }
-    else turn = { from: angle, to: angle + delta, time: 0, stage: i };
-    draw();
-    sync();
-  }));
+  selectors.forEach((button, i) => button.addEventListener('click', () => turnTo(i, true)));
   pause.hidden = false;
   visual.querySelector('.skills-selectors').hidden = false;
-  pause.addEventListener('click', () => { paused = !paused; turn = null; sync(); });
-  reduced.addEventListener('change', () => { paused = reduced.matches; turn = null; sync(); });
+  pause.addEventListener('click', () => { paused = !paused; if (turn) turn.manual = false; sync(); });
+  reduced.addEventListener('change', () => {
+    paused = reduced.matches;
+    if (turn && reduced.matches) { angle = turn.to; settledStage = turn.stage; turn = null; draw(); }
+    sync();
+  });
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = null; });
+  window.addEventListener('pagehide', () => { clearTimeout(restTimer); cancelAnimationFrame(frame); frame = null; });
   window.addEventListener('pageshow', sync);
   async function countProjects() {
     if (counted) return;
