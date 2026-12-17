@@ -182,8 +182,8 @@
 .deck-pile.is-turning{pointer-events:none}
 .welcome-page .deck-caption{height:35px;padding:6px 10px}
 @media(prefers-reduced-motion:reduce){.deck-sheet{will-change:auto}}
-/* Interior cubie walls stay opaque but never draw stray edge fragments. */
-.welcome-page .cubie-face:not(.cubie-exterior){border-color:transparent}
+/* Render only the outer shell; hidden internal walls can intersect in CSS 3D. */
+.welcome-page .cubie-face:not(.cubie-exterior){display:none}
 .welcome-page .cubie-face{-webkit-backface-visibility:hidden}
 .welcome-page .site-footer{justify-content:flex-end}
 

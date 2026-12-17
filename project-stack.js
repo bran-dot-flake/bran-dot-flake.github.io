@@ -82,7 +82,7 @@
     cancelAnimationFrame(frame); frame = null; previous = null;
     if (!visible || document.hidden || held) return;
     if (turn && (!paused || turn.manual)) frame = requestAnimationFrame(tick);
-    else if (!turn && !paused) restTimer = setTimeout(() => turnTo((settledStage + 1) % 4), 5800);
+    else if (!turn && !paused) restTimer = setTimeout(() => turnTo((settledStage + 1) % 4), 3300);
   }
   function focusedStep() {
     const focused = document.activeElement;
