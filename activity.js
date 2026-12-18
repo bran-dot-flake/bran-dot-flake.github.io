@@ -1,10 +1,20 @@
 window.PORTFOLIO_ACTIVITY = {
-  "updatedAt": "2026-12-18T14:18:54+00:00",
+  "updatedAt": "2026-12-18T16:22:11+00:00",
   "sourceCheckedAt": {
-    "github": "2026-12-18T14:18:54+00:00",
-    "htb": "2026-12-18T14:18:54+00:00"
+    "github": "2026-12-18T16:22:11+00:00",
+    "htb": "2026-12-18T16:22:11+00:00"
   },
   "items": [
+    {
+      "id": "github:Least-Privilege-IAM-Design",
+      "source": "github",
+      "action": "built",
+      "title": "Least Privilege IAM Design",
+      "detail": "",
+      "url": "https://github.com/bran-dot-flake/Least-Privilege-IAM-Design",
+      "date": "2026-12-18T16:21:25+00:00",
+      "workKey": "least privilege iam design"
+    },
     {
       "id": "github:Machine-Learning-Security-Lab",
       "source": "github",
@@ -12,7 +22,7 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "Machine Learning Security Lab",
       "detail": "Trained a machine learning classifier and evaluated its resilience to security risks mapped to the OWASP ML Security Top 10.",
       "url": "https://github.com/bran-dot-flake/Machine-Learning-Security-Lab",
-      "date": "2026-12-18T14:14:08+00:00",
+      "date": "2026-12-18T15:52:51+00:00",
       "workKey": "machine learning security lab"
     },
     {
