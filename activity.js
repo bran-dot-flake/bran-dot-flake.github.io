@@ -1,10 +1,20 @@
 window.PORTFOLIO_ACTIVITY = {
-  "updatedAt": "2026-12-17T18:51:57+00:00",
+  "updatedAt": "2026-12-18T14:18:54+00:00",
   "sourceCheckedAt": {
-    "github": "2026-12-17T18:51:57+00:00",
-    "htb": "2026-12-17T18:51:57+00:00"
+    "github": "2026-12-18T14:18:54+00:00",
+    "htb": "2026-12-18T14:18:54+00:00"
   },
   "items": [
+    {
+      "id": "github:Machine-Learning-Security-Lab",
+      "source": "github",
+      "action": "worked on",
+      "title": "Machine Learning Security Lab",
+      "detail": "Trained a machine learning classifier and evaluated its resilience to security risks mapped to the OWASP ML Security Top 10.",
+      "url": "https://github.com/bran-dot-flake/Machine-Learning-Security-Lab",
+      "date": "2026-12-18T14:14:08+00:00",
+      "workKey": "machine learning security lab"
+    },
     {
       "id": "github:STIX-TAXII-Threat-Intel-Automated-Summary",
       "source": "github",
@@ -12,7 +22,7 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "STIX TAXII Threat Intel Automated Summary",
       "detail": "An autonomous threat intelligence pipeline that uses STIX/TAXII servers with MISP, OpenCTI, and a local LLM to generate weekly reports.",
       "url": "https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary",
-      "date": "2026-12-17T08:09:01+00:00",
+      "date": "2026-12-18T08:08:07+00:00",
       "workKey": "stix taxii threat intel automated summary"
     },
     {
