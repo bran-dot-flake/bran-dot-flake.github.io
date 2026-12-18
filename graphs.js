@@ -28,7 +28,8 @@
         malware: 'RECOVERED CODE / DETECTION COVERAGE',
         dac: 'SIGMA → SPLUNK / DETECTION LIFECYCLE',
         parallax: 'DAILY EVIDENCE → REVIEWED WEEKLY BRIEF',
-        'ml-security': 'BASELINE → SECURITY TESTS → DEFENSES' };
+        'ml-security': 'BASELINE → SECURITY TESTS → DEFENSES',
+        iam: 'IDENTITY → RESOURCE → CONDITIONS' };
       artifact.append(element('span', 'evidence-artifact-label', labels[type] || 'PROJECT OVERVIEW'));
       if (type === 'pipeline') {
         const flow = element('div', 'evidence-flow');
@@ -67,6 +68,14 @@
       } else if (type === 'ml-security') {
         const flow = element('div', 'evidence-flow');
         [['Baseline', '97.25% accuracy'], ['Test', '5 ML risks'], ['Defend', 'integrity + privacy']].forEach(([name, detail], i) => {
+          if (i) flow.append(element('b', '', '→'));
+          const stage = element('span', '', name);
+          stage.append(element('small', '', detail)); flow.append(stage);
+        });
+        artifact.append(flow);
+      } else if (type === 'iam') {
+        const flow = element('div', 'evidence-flow');
+        [['Identity', 'Entra groups'], ['Scope', 'private containers'], ['Restrict', 'time + delegation']].forEach(([name, detail], i) => {
           if (i) flow.append(element('b', '', '→'));
           const stage = element('span', '', name);
           stage.append(element('small', '', detail)); flow.append(stage);
