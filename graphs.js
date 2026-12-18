@@ -27,7 +27,8 @@
         packets: 'INVESTIGATION FILES', azure: 'SENTINEL / GEOIP WORKBOOK',
         malware: 'RECOVERED CODE / DETECTION COVERAGE',
         dac: 'SIGMA → SPLUNK / DETECTION LIFECYCLE',
-        parallax: 'DAILY EVIDENCE → REVIEWED WEEKLY BRIEF' };
+        parallax: 'DAILY EVIDENCE → REVIEWED WEEKLY BRIEF',
+        'ml-security': 'BASELINE → SECURITY TESTS → DEFENSES' };
       artifact.append(element('span', 'evidence-artifact-label', labels[type] || 'PROJECT OVERVIEW'));
       if (type === 'pipeline') {
         const flow = element('div', 'evidence-flow');
@@ -58,6 +59,14 @@
       } else if (type === 'parallax') {
         const flow = element('div', 'evidence-flow');
         [['Collect', 'public sources'], ['Review', 'cited + checked'], ['Publish', 'weekly edition']].forEach(([name, detail], i) => {
+          if (i) flow.append(element('b', '', '→'));
+          const stage = element('span', '', name);
+          stage.append(element('small', '', detail)); flow.append(stage);
+        });
+        artifact.append(flow);
+      } else if (type === 'ml-security') {
+        const flow = element('div', 'evidence-flow');
+        [['Baseline', '97.25% accuracy'], ['Test', '5 ML risks'], ['Defend', 'integrity + privacy']].forEach(([name, detail], i) => {
           if (i) flow.append(element('b', '', '→'));
           const stage = element('span', '', name);
           stage.append(element('small', '', detail)); flow.append(stage);
