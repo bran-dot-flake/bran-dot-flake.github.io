@@ -1,10 +1,20 @@
 window.PORTFOLIO_ACTIVITY = {
-  "updatedAt": "2026-12-18T21:29:36+00:00",
+  "updatedAt": "2026-12-19T15:30:08+00:00",
   "sourceCheckedAt": {
-    "github": "2026-12-18T21:29:36+00:00",
-    "htb": "2026-12-18T21:29:36+00:00"
+    "github": "2026-12-19T15:30:08+00:00",
+    "htb": "2026-12-19T15:30:08+00:00"
   },
   "items": [
+    {
+      "id": "github:STIX-TAXII-Threat-Intel-Automated-Summary",
+      "source": "github",
+      "action": "worked on",
+      "title": "STIX TAXII Threat Intel Automated Summary",
+      "detail": "An autonomous threat intelligence pipeline that uses STIX/TAXII servers with MISP, OpenCTI, and a local LLM to generate weekly reports.",
+      "url": "https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary",
+      "date": "2026-12-19T08:09:05+00:00",
+      "workKey": "stix taxii threat intel automated summary"
+    },
     {
       "id": "github:Machine-Learning-Security-Lab",
       "source": "github",
@@ -14,16 +24,6 @@ window.PORTFOLIO_ACTIVITY = {
       "url": "https://github.com/bran-dot-flake/Machine-Learning-Security-Lab",
       "date": "2026-12-18T17:55:37+00:00",
       "workKey": "machine learning security lab"
-    },
-    {
-      "id": "github:STIX-TAXII-Threat-Intel-Automated-Summary",
-      "source": "github",
-      "action": "worked on",
-      "title": "STIX TAXII Threat Intel Automated Summary",
-      "detail": "An autonomous threat intelligence pipeline that uses STIX/TAXII servers with MISP, OpenCTI, and a local LLM to generate weekly reports.",
-      "url": "https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary",
-      "date": "2026-12-18T08:08:07+00:00",
-      "workKey": "stix taxii threat intel automated summary"
     },
     {
       "id": "github:Detection-as-Code-Pipeline",
