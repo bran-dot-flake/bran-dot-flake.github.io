@@ -16,12 +16,12 @@ window.PORTFOLIO_ACTIVITY = {
       "workKey": "stix taxii threat intel automated summary"
     },
     {
-      "id": "github:Machine-Learning-Security-Lab",
+      "id": "github:ML-Attacks-and-Defenses",
       "source": "github",
       "action": "worked on",
       "title": "Machine Learning Security Lab",
       "detail": "Trained a machine learning classifier and evaluated its resilience to security risks mapped to the OWASP ML Security Top 10.",
-      "url": "https://github.com/bran-dot-flake/Machine-Learning-Security-Lab",
+      "url": "https://github.com/bran-dot-flake/ML-Attacks-and-Defenses",
       "date": "2026-12-18T17:55:37+00:00",
       "workKey": "machine learning security lab"
     },

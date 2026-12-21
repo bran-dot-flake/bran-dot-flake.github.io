@@ -11,7 +11,7 @@
   if (!cards.length) return;
   const template = cards[0].cloneNode(true);
   let selectors = [], index = 0, timer = null, pointer = null, animations = [], token = 0;
-  let paused = reduced.matches, held = false, visible = false, animating = false, manualTransfer = false;
+  let paused = reduced.matches, held = false, visible = false, inFocus = false, animating = false, manualTransfer = false;
   let fetched = false, pendingRecords = null, transferTarget = 0;
   const poses = ['none', 'translate(10px,8px) rotate(4.5deg) scale(.97)', 'translate(-10px,10px) rotate(-5deg) scale(.94)'];
   function orderFrom(start) { return cards.map((_, offset) => (start + offset) % cards.length); }
@@ -48,7 +48,7 @@
     pause.setAttribute('aria-label', paused ? 'Resume article deck' : 'Pause article deck');
     pause.title = pause.getAttribute('aria-label');
     pause.classList.toggle('is-paused', paused);
-    const canMove = visible && !document.hidden && (!paused || manualTransfer);
+    const canMove = visible && inFocus && !document.hidden && (!paused || manualTransfer);
     animations.forEach(animation => canMove ? animation.play() : animation.pause());
     if (canMove && !paused && !held && !animating && cards.length > 1) timer = setTimeout(() => advance((index + 1) % cards.length), 5800);
   }
@@ -134,6 +134,7 @@
     if (reduced.matches && animating) finish(transferTarget, token);
     sync();
   });
+  visual.addEventListener('portfolio:visual-focus', event => { inFocus = event.detail; sync(); });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => { clearTimeout(timer); if (animating) finish(transferTarget, token); clearTimeout(timer); });
   window.addEventListener('pageshow', sync);

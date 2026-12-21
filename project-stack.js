@@ -15,7 +15,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const details = ['Problem · tools · approach', 'Code · connect · automate', 'Validate · inspect · verify', 'Document · improve · repeat'];
   let angle = 0, previous = null, frame = null, turn = null, pointer = null, restTimer = null, settledStage = 0;
-  let paused = reduced.matches, held = false, visible = false, counted = false, activeStep = null, currentStage = -1;
+  let paused = reduced.matches, held = false, visible = false, inFocus = false, counted = false, activeStep = null, currentStage = -1;
   let layout = null;
   const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
   function draw() {
@@ -63,7 +63,7 @@
       draw(); sync(); return;
     }
     draw();
-    if (visible && !document.hidden && !held && (!paused || turn.manual)) frame = requestAnimationFrame(tick);
+    if (visible && inFocus && !document.hidden && !held && (!paused || turn.manual)) frame = requestAnimationFrame(tick);
     else previous = null;
   }
   function turnTo(next, manual = false) {
@@ -80,9 +80,9 @@
     pause.title = pause.getAttribute('aria-label');
     pause.classList.toggle('is-paused', paused);
     cancelAnimationFrame(frame); frame = null; previous = null;
-    if (!visible || document.hidden || held) return;
+    if (!visible || !inFocus || document.hidden || held) return;
     if (turn && (!paused || turn.manual)) frame = requestAnimationFrame(tick);
-    else if (!turn && !paused) restTimer = setTimeout(() => turnTo((settledStage + 1) % 4), 3300);
+    else if (!turn && !paused) restTimer = setTimeout(() => turnTo((settledStage + 1) % 4), 4300);
   }
   function focusedStep() {
     const focused = document.activeElement;
@@ -121,6 +121,7 @@
     if (turn && reduced.matches) { angle = turn.to; settledStage = turn.stage; turn = null; draw(); }
     sync();
   });
+  visual.addEventListener('portfolio:visual-focus', event => { inFocus = event.detail; sync(); });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => { clearTimeout(restTimer); cancelAnimationFrame(frame); frame = null; });
   window.addEventListener('pageshow', sync);
