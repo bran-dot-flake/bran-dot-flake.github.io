@@ -1,8 +1,8 @@
 window.PORTFOLIO_ACTIVITY = {
-  "updatedAt": "2026-12-21T16:55:54+00:00",
+  "updatedAt": "2026-12-21T19:51:36+00:00",
   "sourceCheckedAt": {
-    "github": "2026-12-21T16:55:54+00:00",
-    "htb": "2026-12-21T16:55:54+00:00"
+    "github": "2026-12-21T19:51:36+00:00",
+    "htb": "2026-12-21T19:51:36+00:00"
   },
   "items": [
     {
@@ -12,7 +12,7 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "STIX TAXII Threat Intel Automated Summary",
       "detail": "An autonomous threat intelligence pipeline that uses STIX/TAXII servers with MISP, OpenCTI, and a local LLM to generate weekly reports.",
       "url": "https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary",
-      "date": "2026-12-21T15:24:16+00:00",
+      "date": "2026-12-21T19:49:59+00:00",
       "workKey": "stix taxii threat intel automated summary"
     },
     {
@@ -22,17 +22,17 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "Least Privilege IAM Design",
       "detail": "Designed an IAM Least-Privilege permission model for Steamworks from scratch and documented the reasoning for each decision.",
       "url": "https://github.com/bran-dot-flake/Least-Privilege-IAM-Design",
-      "date": "2026-12-18T21:23:50+00:00",
+      "date": "2026-12-21T19:34:23+00:00",
       "workKey": "least privilege iam design"
     },
     {
       "id": "github:ML-Attacks-and-Defenses",
       "source": "github",
-      "action": "worked on",
+      "action": "built",
       "title": "ML Attacks and Defenses",
       "detail": "Trained a machine learning classifier and evaluated its resilience to security risks mapped to the OWASP ML Security Top 10.",
       "url": "https://github.com/bran-dot-flake/ML-Attacks-and-Defenses",
-      "date": "2026-12-18T17:55:37+00:00",
+      "date": "2026-12-21T17:17:30+00:00",
       "workKey": "ml attacks and defenses"
     },
     {
