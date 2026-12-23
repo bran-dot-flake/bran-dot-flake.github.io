@@ -1,8 +1,8 @@
 window.PORTFOLIO_ACTIVITY = {
-  "updatedAt": "2026-12-22T17:36:15+00:00",
+  "updatedAt": "2026-12-23T17:26:47+00:00",
   "sourceCheckedAt": {
-    "github": "2026-12-22T17:36:15+00:00",
-    "htb": "2026-12-22T17:36:15+00:00"
+    "github": "2026-12-23T17:26:47+00:00",
+    "htb": "2026-12-23T17:26:47+00:00"
   },
   "items": [
     {
@@ -12,7 +12,7 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "STIX TAXII Threat Intel Automated Summary",
       "detail": "An autonomous threat intelligence pipeline that uses STIX/TAXII servers with MISP, OpenCTI, and an LLM to generate weekly reports.",
       "url": "https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary",
-      "date": "2026-12-22T08:05:56+00:00",
+      "date": "2026-12-23T08:10:28+00:00",
       "workKey": "stix taxii threat intel automated summary"
     },
     {
