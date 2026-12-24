@@ -1,8 +1,8 @@
 window.PORTFOLIO_ACTIVITY = {
-  "updatedAt": "2026-12-23T17:26:47+00:00",
+  "updatedAt": "2026-12-24T17:20:41+00:00",
   "sourceCheckedAt": {
-    "github": "2026-12-23T17:26:47+00:00",
-    "htb": "2026-12-23T17:26:47+00:00"
+    "github": "2026-12-24T17:20:41+00:00",
+    "htb": "2026-12-24T17:20:41+00:00"
   },
   "items": [
     {
@@ -12,17 +12,17 @@ window.PORTFOLIO_ACTIVITY = {
       "title": "STIX TAXII Threat Intel Automated Summary",
       "detail": "An autonomous threat intelligence pipeline that uses STIX/TAXII servers with MISP, OpenCTI, and an LLM to generate weekly reports.",
       "url": "https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary",
-      "date": "2026-12-23T08:10:28+00:00",
+      "date": "2026-12-24T08:09:17+00:00",
       "workKey": "stix taxii threat intel automated summary"
     },
     {
       "id": "github:GRC-Gap-Assessment",
       "source": "github",
-      "action": "built",
+      "action": "worked on",
       "title": "GRC Gap Assessment",
       "detail": "Assessed a GitLab against NIST CSF 2.0 and created a gap report paired with and a risk register.",
       "url": "https://github.com/bran-dot-flake/GRC-Gap-Assessment",
-      "date": "2026-12-21T21:27:05+00:00",
+      "date": "2026-12-23T18:35:05+00:00",
       "workKey": "grc gap assessment"
     },
     {
